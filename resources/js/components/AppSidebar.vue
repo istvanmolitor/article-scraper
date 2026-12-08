@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { BookOpen, FolderGit2, LayoutGrid } from '@lucide/vue';
+import { BookOpen, FolderGit2, Globe, LayoutGrid, Link2 } from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
 import NavFooter from '@/components/NavFooter.vue';
 import NavMain from '@/components/NavMain.vue';
@@ -15,24 +15,36 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as domainsIndex } from '@/routes/domains';
+import { index as linksIndex } from '@/routes/links';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
     {
-        title: 'Dashboard',
+        title: 'Irányítópult',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Domainek',
+        href: domainsIndex(),
+        icon: Globe,
+    },
+    {
+        title: 'Linkek',
+        href: linksIndex(),
+        icon: Link2,
     },
 ];
 
 const footerNavItems: NavItem[] = [
     {
-        title: 'Repository',
+        title: 'Tárhely',
         href: 'https://github.com/laravel/vue-starter-kit',
         icon: FolderGit2,
     },
     {
-        title: 'Documentation',
+        title: 'Dokumentáció',
         href: 'https://laravel.com/docs/starter-kits#vue',
         icon: BookOpen,
     },

@@ -1,0 +1,10 @@
+<?php
+
+use App\Http\Controllers\Scraper\DomainController;
+use App\Http\Controllers\Scraper\LinkController;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::resource('domains', DomainController::class);
+    Route::resource('links', LinkController::class)->only(['index', 'show', 'destroy']);
+});

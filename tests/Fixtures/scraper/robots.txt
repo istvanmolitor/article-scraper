@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin/
+
+Sitemap: https://example.hu/sitemap-index.xml
+sitemap: https://example.hu/sitemap-news.xml
