@@ -13,8 +13,8 @@ function scraperFixture(string $name): string
 }
 
 test('seeds a robots.txt link for every active domain missing one', function () {
-    $active = Domain::factory()->create(['base_url' => 'https://active.hu', 'is_active' => true]);
-    $inactive = Domain::factory()->create(['base_url' => 'https://inactive.hu', 'is_active' => false]);
+    $active = Domain::factory()->create(['base_url' => 'https://active.hu', 'is_active' => true, 'fetch_robots_txt' => true]);
+    $inactive = Domain::factory()->create(['base_url' => 'https://inactive.hu', 'is_active' => false, 'fetch_robots_txt' => true]);
 
     $this->artisan('scraper:process-links', ['--limit' => 0])->assertSuccessful();
 
@@ -30,7 +30,7 @@ test('seeds a robots.txt link for every active domain missing one', function () 
 });
 
 test('seeding a second time does not duplicate the robots.txt link', function () {
-    $domain = Domain::factory()->create(['base_url' => 'https://active.hu']);
+    $domain = Domain::factory()->create(['base_url' => 'https://active.hu', 'fetch_robots_txt' => true]);
 
     $this->artisan('scraper:process-links', ['--limit' => 0])->assertSuccessful();
     $this->artisan('scraper:process-links', ['--limit' => 0])->assertSuccessful();

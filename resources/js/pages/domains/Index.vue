@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
+import { Pencil, Trash2 } from '@lucide/vue';
 import DomainController from '@/actions/App/Http/Controllers/Scraper/DomainController';
 import Heading from '@/components/Heading.vue';
 import { Badge } from '@/components/ui/badge';
@@ -66,19 +67,22 @@ function destroy(domain: Domain) {
                         </Badge>
                     </TableCell>
                     <TableCell class="text-right">
-                        <Link
-                            :href="DomainController.edit.url(domain)"
-                            class="mr-4 text-sm underline"
-                        >
-                            Szerkesztés
-                        </Link>
-                        <button
-                            type="button"
-                            class="text-sm text-red-600 underline dark:text-red-500"
-                            @click="destroy(domain)"
-                        >
-                            Törlés
-                        </button>
+                        <div class="flex justify-end gap-1">
+                            <Button variant="ghost" size="icon-sm" as-child title="Szerkesztés">
+                                <Link :href="DomainController.edit.url(domain)">
+                                    <Pencil class="h-4 w-4" />
+                                </Link>
+                            </Button>
+                            <Button
+                                variant="ghost"
+                                size="icon-sm"
+                                title="Törlés"
+                                class="text-red-600 hover:text-red-600 dark:text-red-500 dark:hover:text-red-500"
+                                @click="destroy(domain)"
+                            >
+                                <Trash2 class="h-4 w-4" />
+                            </Button>
+                        </div>
                     </TableCell>
                 </TableRow>
             </TableBody>

@@ -7,4 +7,5 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('domains', DomainController::class);
     Route::resource('links', LinkController::class)->only(['index', 'show', 'destroy']);
+    Route::post('links/{link}/download', [LinkController::class, 'download'])->name('links.download');
 });

@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Scraper;
 
+use App\Enums\LinkStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Link;
+use App\Services\Scraper\LinkDownloader;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -41,6 +43,26 @@ class LinkController extends Controller
         return Inertia::render('links/Show', [
             'link' => $link,
         ]);
+    }
+
+    /**
+     * Download the given link now: fetch its URL and either extract its child links
+     * (robots.txt/sitemap) or save the article HTML, depending on the link type.
+     */
+    public function download(Link $link, LinkDownloader $downloader): RedirectResponse
+    {
+        $downloader->process($link, maxAttempts: 3);
+
+        $message = $link->status === LinkStatus::Failed
+            ? __('A link letöltése sikertelen: :error', ['error' => $link->error])
+            : __('A link letöltve.');
+
+        Inertia::flash('toast', [
+            'type' => $link->status === LinkStatus::Failed ? 'error' : 'success',
+            'message' => $message,
+        ]);
+
+        return back();
     }
 
     /**

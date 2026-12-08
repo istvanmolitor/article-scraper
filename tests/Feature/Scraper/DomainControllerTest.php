@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\LinkType;
 use App\Models\Domain;
 use App\Models\Link;
 use App\Models\User;
@@ -32,6 +33,58 @@ test('a domain can be created', function () {
 
     expect($domain)->not->toBeNull()
         ->and($domain->host)->toBe('telex.hu');
+});
+
+test('a robots.txt link is seeded when fetch_robots_txt is enabled on create', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->post(route('domains.store'), [
+        'name' => 'Telex',
+        'base_url' => 'https://telex.hu',
+        'is_active' => true,
+        'fetch_robots_txt' => true,
+    ])->assertSessionHasNoErrors();
+
+    $domain = Domain::firstWhere('base_url', 'https://telex.hu');
+
+    $this->assertDatabaseHas('links', [
+        'domain_id' => $domain->id,
+        'type' => LinkType::RobotsTxt->value,
+        'url' => 'https://telex.hu/robots.txt',
+    ]);
+});
+
+test('no robots.txt link is seeded when fetch_robots_txt is disabled on create', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->post(route('domains.store'), [
+        'name' => 'Telex',
+        'base_url' => 'https://telex.hu',
+        'is_active' => true,
+        'fetch_robots_txt' => false,
+    ])->assertSessionHasNoErrors();
+
+    $domain = Domain::firstWhere('base_url', 'https://telex.hu');
+
+    $this->assertDatabaseMissing('links', ['domain_id' => $domain->id]);
+});
+
+test('enabling fetch_robots_txt on update seeds the robots.txt link', function () {
+    $user = User::factory()->create();
+    $domain = Domain::factory()->create(['fetch_robots_txt' => false]);
+
+    $this->actingAs($user)->patch(route('domains.update', $domain), [
+        'name' => $domain->name,
+        'base_url' => $domain->base_url,
+        'is_active' => true,
+        'fetch_robots_txt' => true,
+    ])->assertSessionHasNoErrors();
+
+    $this->assertDatabaseHas('links', [
+        'domain_id' => $domain->id,
+        'type' => LinkType::RobotsTxt->value,
+        'url' => rtrim($domain->base_url, '/').'/robots.txt',
+    ]);
 });
 
 test('base_url must be unique', function () {

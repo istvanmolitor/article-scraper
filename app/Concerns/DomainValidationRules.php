@@ -26,6 +26,7 @@ trait DomainValidationRules
                     : Rule::unique(Domain::class)->ignore($domainId),
             ],
             'is_active' => ['sometimes', 'boolean'],
+            'fetch_robots_txt' => ['sometimes', 'boolean'],
         ];
     }
 }

@@ -24,6 +24,7 @@ class DomainFactory extends Factory
             'base_url' => "https://{$host}",
             'host' => $host,
             'is_active' => true,
+            'fetch_robots_txt' => false,
         ];
     }
 }

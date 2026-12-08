@@ -74,18 +74,8 @@ class ProcessScraperLinksCommand extends Command
     {
         Domain::query()
             ->where('is_active', true)
+            ->where('fetch_robots_txt', true)
             ->whereDoesntHave('links', fn ($query) => $query->where('type', LinkType::RobotsTxt))
-            ->each(function (Domain $domain) {
-                $url = rtrim($domain->base_url, '/').'/robots.txt';
-
-                Link::query()->firstOrCreate(
-                    ['domain_id' => $domain->id, 'url_hash' => hash('sha256', $url)],
-                    [
-                        'type' => LinkType::RobotsTxt,
-                        'url' => $url,
-                        'status' => LinkStatus::Pending,
-                    ],
-                );
-            });
+            ->each(fn (Domain $domain) => $domain->ensureRobotsTxtLink());
     }
 }

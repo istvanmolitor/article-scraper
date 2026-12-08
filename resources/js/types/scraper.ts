@@ -4,6 +4,7 @@ export interface Domain {
     base_url: string;
     host: string;
     is_active: boolean;
+    fetch_robots_txt: boolean;
     created_at: string;
     updated_at: string;
 }

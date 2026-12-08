@@ -58,6 +58,20 @@ setLayoutProps({
                 <InputError :message="errors.is_active" />
             </div>
 
+            <div class="flex items-center gap-2">
+                <input type="hidden" name="fetch_robots_txt" value="0" />
+                <input
+                    id="fetch_robots_txt"
+                    type="checkbox"
+                    name="fetch_robots_txt"
+                    value="1"
+                    :checked="props.domain.fetch_robots_txt"
+                    class="size-4"
+                />
+                <Label for="fetch_robots_txt">robots.txt letöltése</Label>
+                <InputError :message="errors.fetch_robots_txt" />
+            </div>
+
             <Button :disabled="processing">Mentés</Button>
         </Form>
     </div>

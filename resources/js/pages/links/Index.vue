@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
+import { Download, Eye, Trash2 } from '@lucide/vue';
 import LinkController from '@/actions/App/Http/Controllers/Scraper/LinkController';
 import Heading from '@/components/Heading.vue';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
     Table,
     TableBody,
@@ -52,6 +54,10 @@ function destroy(link: ScrapedLink) {
     }
 }
 
+function download(link: ScrapedLink) {
+    router.post(LinkController.download.url(link));
+}
+
 function statusVariant(status: LinkStatus) {
     return { pending: 'secondary', downloaded: 'default', failed: 'destructive' }[status] as
         | 'secondary'
@@ -97,16 +103,30 @@ function statusVariant(status: LinkStatus) {
                     </TableCell>
                     <TableCell class="max-w-md truncate" :title="link.url">{{ link.url }}</TableCell>
                     <TableCell class="text-right">
-                        <Link :href="LinkController.show.url(link)" class="mr-4 text-sm underline">
-                            Megnyitás
-                        </Link>
-                        <button
-                            type="button"
-                            class="text-sm text-red-600 underline dark:text-red-500"
-                            @click="destroy(link)"
-                        >
-                            Törlés
-                        </button>
+                        <div class="flex justify-end gap-1">
+                            <Button
+                                variant="ghost"
+                                size="icon-sm"
+                                title="Letöltés"
+                                @click="download(link)"
+                            >
+                                <Download class="h-4 w-4" />
+                            </Button>
+                            <Button variant="ghost" size="icon-sm" as-child title="Megnyitás">
+                                <Link :href="LinkController.show.url(link)">
+                                    <Eye class="h-4 w-4" />
+                                </Link>
+                            </Button>
+                            <Button
+                                variant="ghost"
+                                size="icon-sm"
+                                title="Törlés"
+                                class="text-red-600 hover:text-red-600 dark:text-red-500 dark:hover:text-red-500"
+                                @click="destroy(link)"
+                            >
+                                <Trash2 class="h-4 w-4" />
+                            </Button>
+                        </div>
                     </TableCell>
                 </TableRow>
             </TableBody>
