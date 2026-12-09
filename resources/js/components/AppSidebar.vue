@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { BookOpen, FolderGit2, Globe, LayoutGrid, Link2 } from '@lucide/vue';
+import {
+    BookOpen,
+    FolderGit2,
+    Globe,
+    LayoutGrid,
+    Link2,
+    Newspaper,
+} from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
 import NavFooter from '@/components/NavFooter.vue';
 import NavMain from '@/components/NavMain.vue';
@@ -15,6 +22,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as articlesIndex } from '@/routes/articles';
 import { index as domainsIndex } from '@/routes/domains';
 import { index as linksIndex } from '@/routes/links';
 import type { NavItem } from '@/types';
@@ -34,6 +42,11 @@ const mainNavItems: NavItem[] = [
         title: 'Linkek',
         href: linksIndex(),
         icon: Link2,
+    },
+    {
+        title: 'Cikkek',
+        href: articlesIndex(),
+        icon: Newspaper,
     },
 ];
 

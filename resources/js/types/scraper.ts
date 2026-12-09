@@ -31,6 +31,20 @@ export interface Link {
     children?: Link[];
 }
 
+export interface Article {
+    id: number;
+    link_id: number;
+    title: string;
+    excerpt: string | null;
+    content: string;
+    author: string | null;
+    image_url: string | null;
+    published_at: string | null;
+    created_at: string;
+    updated_at: string;
+    link?: Link;
+}
+
 export interface PaginationLink {
     url: string | null;
     label: string;

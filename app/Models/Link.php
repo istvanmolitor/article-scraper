@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 
 /**
@@ -26,10 +27,11 @@ use Illuminate\Support\Carbon;
  * @property int $attempts
  * @property string|null $error
  * @property Carbon|null $downloaded_at
+ * @property Carbon|null $parsed_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['domain_id', 'parent_link_id', 'type', 'url', 'url_hash', 'status', 'html_path', 'http_status', 'attempts', 'error', 'downloaded_at'])]
+#[Fillable(['domain_id', 'parent_link_id', 'type', 'url', 'url_hash', 'status', 'html_path', 'http_status', 'attempts', 'error', 'downloaded_at', 'parsed_at'])]
 class Link extends Model
 {
     /** @use HasFactory<LinkFactory> */
@@ -44,6 +46,7 @@ class Link extends Model
             'type' => LinkType::class,
             'status' => LinkStatus::class,
             'downloaded_at' => 'datetime',
+            'parsed_at' => 'datetime',
         ];
     }
 
@@ -69,6 +72,14 @@ class Link extends Model
     public function children(): HasMany
     {
         return $this->hasMany(Link::class, 'parent_link_id');
+    }
+
+    /**
+     * @return HasOne<Article, $this>
+     */
+    public function article(): HasOne
+    {
+        return $this->hasOne(Article::class);
     }
 
     /**

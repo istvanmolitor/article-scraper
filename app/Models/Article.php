@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\ArticleFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
+
+/**
+ * @property int $id
+ * @property int $link_id
+ * @property string $title
+ * @property string|null $excerpt
+ * @property string $content
+ * @property string|null $author
+ * @property string|null $image_url
+ * @property Carbon|null $published_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ */
+#[Fillable(['link_id', 'title', 'excerpt', 'content', 'author', 'image_url', 'published_at'])]
+class Article extends Model
+{
+    /** @use HasFactory<ArticleFactory> */
+    use HasFactory;
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'published_at' => 'datetime',
+        ];
+    }
+
+    /**
+     * @return BelongsTo<Link, $this>
+     */
+    public function link(): BelongsTo
+    {
+        return $this->belongsTo(Link::class);
+    }
+}

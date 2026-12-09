@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Support\Carbon;
 
 /**
@@ -65,6 +66,14 @@ class Domain extends Model
     public function links(): HasMany
     {
         return $this->hasMany(Link::class);
+    }
+
+    /**
+     * @return HasManyThrough<Article, Link, $this>
+     */
+    public function articles(): HasManyThrough
+    {
+        return $this->hasManyThrough(Article::class, Link::class);
     }
 
     protected static function booted(): void
