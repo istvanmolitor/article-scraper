@@ -4,6 +4,7 @@ use App\Models\Domain;
 use App\Services\Scraper\ArticleParsing\ArticleParser;
 use App\Services\Scraper\ArticleParsing\ArticleParserResolver;
 use App\Services\Scraper\ArticleParsing\GenericArticleParser;
+use App\Services\Scraper\ArticleParsing\IndexHuArticleParser;
 use App\Services\Scraper\ArticleParsing\ParsedArticle;
 
 class FakeDomainArticleParser extends ArticleParser
@@ -42,11 +43,20 @@ test('falls back to the generic parser for an unregistered domain', function () 
     expect($resolver->resolve($domain))->toBeInstanceOf(GenericArticleParser::class);
 });
 
-test('the default resolver has no registered domains', function () {
+test('the default resolver falls back to the generic parser for an unregistered domain', function () {
     $domain = new Domain;
     $domain->host = 'telex.hu';
 
     $resolver = new ArticleParserResolver(app());
 
     expect($resolver->resolve($domain))->toBeInstanceOf(GenericArticleParser::class);
+});
+
+test('the default resolver resolves index.hu to its dedicated parser', function () {
+    $domain = new Domain;
+    $domain->host = 'index.hu';
+
+    $resolver = new ArticleParserResolver(app());
+
+    expect($resolver->resolve($domain))->toBeInstanceOf(IndexHuArticleParser::class);
 });

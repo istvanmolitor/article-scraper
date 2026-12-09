@@ -2,6 +2,7 @@
 
 namespace App\Services\Scraper\ArticleParsing;
 
+use DOMXPath;
 use Illuminate\Support\Carbon;
 use Throwable;
 
@@ -25,7 +26,7 @@ class GenericArticleParser extends ArticleParser
             return null;
         }
 
-        $content = $this->firstMatch($xpath, $this->contentQueries());
+        $content = $this->content($xpath);
 
         if ($content === null) {
             return null;
@@ -51,6 +52,17 @@ class GenericArticleParser extends ArticleParser
             '//h1',
             '//title',
         ];
+    }
+
+    /**
+     * Extracts the article body. Overridden by domains whose markup needs
+     * more than "take the first matching node's textContent" (e.g. to
+     * exclude ads or related-article widgets nested inside the content
+     * container).
+     */
+    protected function content(DOMXPath $xpath): ?string
+    {
+        return $this->firstMatch($xpath, $this->contentQueries());
     }
 
     /**

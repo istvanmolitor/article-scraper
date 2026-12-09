@@ -28,6 +28,8 @@ class ArticleParserResolver
      */
     protected function map(): array
     {
-        return [];
+        return [
+            'index.hu' => IndexHuArticleParser::class,
+        ];
     }
 }
