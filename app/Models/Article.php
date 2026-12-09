@@ -18,10 +18,13 @@ use Illuminate\Support\Carbon;
  * @property string|null $author
  * @property string|null $image_url
  * @property Carbon|null $published_at
+ * @property string|null $language
+ * @property array<string, mixed>|null $nlp_analysis
+ * @property Carbon|null $analyzed_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['link_id', 'title', 'excerpt', 'content', 'author', 'image_url', 'published_at'])]
+#[Fillable(['link_id', 'title', 'excerpt', 'content', 'author', 'image_url', 'published_at', 'language', 'nlp_analysis', 'analyzed_at'])]
 class Article extends Model
 {
     /** @use HasFactory<ArticleFactory> */
@@ -34,6 +37,8 @@ class Article extends Model
     {
         return [
             'published_at' => 'datetime',
+            'nlp_analysis' => 'array',
+            'analyzed_at' => 'datetime',
         ];
     }
 

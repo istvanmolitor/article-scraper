@@ -31,6 +31,24 @@ export interface Link {
     children?: Link[];
 }
 
+export interface ArticleNlpEntity {
+    text: string;
+    label: string;
+    count: number;
+}
+
+export interface ArticleNlpKeyword {
+    lemma: string;
+    count: number;
+}
+
+export interface ArticleNlpAnalysis {
+    entities: ArticleNlpEntity[];
+    keywords: ArticleNlpKeyword[];
+    model: string;
+    pipeline_version: string;
+}
+
 export interface Article {
     id: number;
     link_id: number;
@@ -40,6 +58,9 @@ export interface Article {
     author: string | null;
     image_url: string | null;
     published_at: string | null;
+    language: string | null;
+    nlp_analysis: ArticleNlpAnalysis | null;
+    analyzed_at: string | null;
     created_at: string;
     updated_at: string;
     link?: Link;

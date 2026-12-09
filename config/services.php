@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'nlp' => [
+        'base_url' => env('NLP_SERVICE_URL', 'http://nlp:8001'),
+    ],
+
 ];

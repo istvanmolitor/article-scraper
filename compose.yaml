@@ -23,6 +23,7 @@ services:
             - sail
         depends_on:
             - mysql
+            - nlp
     mysql:
         image: 'mysql:8.4'
         ports:
@@ -46,6 +47,23 @@ services:
                 - mysqladmin
                 - ping
                 - '-p${DB_PASSWORD}'
+            retries: 3
+            timeout: 5s
+    nlp:
+        build:
+            context: ./nlp-service
+            dockerfile: Dockerfile
+        image: 'news-scraper/nlp-service'
+        ports:
+            - '${NLP_PORT:-8001}:8001'
+        networks:
+            - sail
+        healthcheck:
+            test:
+                - CMD
+                - curl
+                - '-f'
+                - 'http://localhost:8001/health'
             retries: 3
             timeout: 5s
 networks:
