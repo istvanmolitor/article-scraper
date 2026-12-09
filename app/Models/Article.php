@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Carbon;
 
 /**
@@ -21,10 +22,11 @@ use Illuminate\Support\Carbon;
  * @property string|null $language
  * @property array<string, mixed>|null $nlp_analysis
  * @property Carbon|null $analyzed_at
+ * @property Carbon|null $people_extracted_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['link_id', 'title', 'excerpt', 'content', 'author', 'image_url', 'published_at', 'language', 'nlp_analysis', 'analyzed_at'])]
+#[Fillable(['link_id', 'title', 'excerpt', 'content', 'author', 'image_url', 'published_at', 'language', 'nlp_analysis', 'analyzed_at', 'people_extracted_at'])]
 class Article extends Model
 {
     /** @use HasFactory<ArticleFactory> */
@@ -39,6 +41,7 @@ class Article extends Model
             'published_at' => 'datetime',
             'nlp_analysis' => 'array',
             'analyzed_at' => 'datetime',
+            'people_extracted_at' => 'datetime',
         ];
     }
 
@@ -48,5 +51,13 @@ class Article extends Model
     public function link(): BelongsTo
     {
         return $this->belongsTo(Link::class);
+    }
+
+    /**
+     * @return BelongsToMany<Person, $this>
+     */
+    public function people(): BelongsToMany
+    {
+        return $this->belongsToMany(Person::class)->withTimestamps();
     }
 }

@@ -7,6 +7,7 @@ import {
     LayoutGrid,
     Link2,
     Newspaper,
+    Users,
 } from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
 import NavFooter from '@/components/NavFooter.vue';
@@ -25,6 +26,7 @@ import { dashboard } from '@/routes';
 import { index as articlesIndex } from '@/routes/articles';
 import { index as domainsIndex } from '@/routes/domains';
 import { index as linksIndex } from '@/routes/links';
+import { index as peopleIndex } from '@/routes/people';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
@@ -47,6 +49,11 @@ const mainNavItems: NavItem[] = [
         title: 'Cikkek',
         href: articlesIndex(),
         icon: Newspaper,
+    },
+    {
+        title: 'Személyek',
+        href: peopleIndex(),
+        icon: Users,
     },
 ];
 

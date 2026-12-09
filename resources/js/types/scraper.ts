@@ -61,9 +61,18 @@ export interface Article {
     language: string | null;
     nlp_analysis: ArticleNlpAnalysis | null;
     analyzed_at: string | null;
+    people_extracted_at: string | null;
     created_at: string;
     updated_at: string;
     link?: Link;
+}
+
+export interface Person {
+    id: number;
+    name: string;
+    created_at: string;
+    updated_at: string;
+    articles_count?: number;
 }
 
 export interface PaginationLink {
