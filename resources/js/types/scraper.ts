@@ -53,9 +53,21 @@ export interface ArticleImage {
     id: number;
     article_id: number;
     url: string;
+    path: string | null;
+    has_face: boolean | null;
     position: number;
     created_at: string;
     updated_at: string;
+    article?: Article;
+}
+
+export interface Face {
+    id: number;
+    article_image_id: number;
+    path: string;
+    created_at: string;
+    updated_at: string;
+    article_image?: ArticleImage;
 }
 
 export interface Article {

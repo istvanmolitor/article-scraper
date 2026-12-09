@@ -7,6 +7,7 @@ import {
     LayoutGrid,
     Link2,
     Newspaper,
+    ScanFace,
     Users,
 } from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
@@ -25,6 +26,7 @@ import {
 import { dashboard } from '@/routes';
 import { index as articlesIndex } from '@/routes/articles';
 import { index as domainsIndex } from '@/routes/domains';
+import { index as facesIndex } from '@/routes/faces';
 import { index as linksIndex } from '@/routes/links';
 import { index as peopleIndex } from '@/routes/people';
 import type { NavItem } from '@/types';
@@ -54,6 +56,11 @@ const mainNavItems: NavItem[] = [
         title: 'Személyek',
         href: peopleIndex(),
         icon: Users,
+    },
+    {
+        title: 'Arcok',
+        href: facesIndex(),
+        icon: ScanFace,
     },
 ];
 

@@ -28,3 +28,16 @@ class AnalyzeResponse(BaseModel):
     language: str
     language_confidence: float
     analysis: Analysis | None
+
+
+class DetectFacesRequest(BaseModel):
+    image_base64: str
+
+
+class FaceImage(BaseModel):
+    image_base64: str
+
+
+class DetectFacesResponse(BaseModel):
+    has_face: bool
+    faces: list[FaceImage]
