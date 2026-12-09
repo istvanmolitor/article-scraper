@@ -59,4 +59,30 @@ abstract class ArticleParser
 
         return null;
     }
+
+    /**
+     * Try each XPath query in order and return the first matching node,
+     * without reducing it to text (used when the caller needs to query
+     * further inside the matched node, e.g. for nested <img> elements).
+     *
+     * @param  array<int, string>  $queries
+     */
+    protected function firstMatchNode(DOMXPath $xpath, array $queries): ?DOMNode
+    {
+        foreach ($queries as $query) {
+            $nodes = $xpath->query($query);
+
+            if ($nodes === false || $nodes->length === 0) {
+                continue;
+            }
+
+            $node = $nodes->item(0);
+
+            if ($node instanceof DOMNode) {
+                return $node;
+            }
+        }
+
+        return null;
+    }
 }

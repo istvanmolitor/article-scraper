@@ -47,6 +47,32 @@ test('returns null when the page has no title at all', function () {
     expect((new GenericArticleParser)->parse($html, 'https://example.hu/nem-cikk'))->toBeNull();
 });
 
+test('extracts and resolves content image urls, deduplicating and skipping data uris', function () {
+    $html = <<<'HTML'
+    <html>
+    <body>
+        <h1>Cím</h1>
+        <article>
+            <p><img src="/images/kep1.jpg"></p>
+            <p><img data-src="//cdn.example.hu/kep2.jpg" src="placeholder.jpg"></p>
+            <p><img src="https://other.hu/kep3.jpg"></p>
+            <p><img src="/images/kep1.jpg"></p>
+            <p><img src="data:image/png;base64,aaaa"></p>
+        </article>
+    </body>
+    </html>
+    HTML;
+
+    $article = (new GenericArticleParser)->parse($html, 'https://example.hu/cikk');
+
+    expect($article)->not->toBeNull()
+        ->and($article->imageUrls)->toBe([
+            'https://example.hu/images/kep1.jpg',
+            'https://cdn.example.hu/kep2.jpg',
+            'https://other.hu/kep3.jpg',
+        ]);
+});
+
 test('ignores an unparseable published_time value instead of failing', function () {
     $html = <<<'HTML'
     <html>

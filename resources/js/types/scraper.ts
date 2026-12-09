@@ -49,6 +49,15 @@ export interface ArticleNlpAnalysis {
     pipeline_version: string;
 }
 
+export interface ArticleImage {
+    id: number;
+    article_id: number;
+    url: string;
+    position: number;
+    created_at: string;
+    updated_at: string;
+}
+
 export interface Article {
     id: number;
     link_id: number;
@@ -65,6 +74,7 @@ export interface Article {
     created_at: string;
     updated_at: string;
     link?: Link;
+    images?: ArticleImage[];
 }
 
 export interface Person {

@@ -79,6 +79,24 @@ setLayoutProps({
             {{ props.article.content }}
         </div>
 
+        <div
+            v-if="props.article.images && props.article.images.length > 0"
+            class="space-y-4"
+        >
+            <Heading variant="small" title="Képek" />
+
+            <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                <img
+                    v-for="image in props.article.images"
+                    :key="image.id"
+                    :src="image.url"
+                    :alt="props.article.title"
+                    class="aspect-video w-full rounded-md object-cover"
+                    loading="lazy"
+                />
+            </div>
+        </div>
+
         <div v-if="props.article.nlp_analysis" class="space-y-4">
             <Heading variant="small" title="NLP elemzés" />
 

@@ -43,6 +43,26 @@ test('extracts only the article paragraphs from the cikk-torzs container', funct
         ->and($article->publishedAt?->toDateString())->toBe('2019-07-31');
 });
 
+test('extracts images from inside the cikk-torzs container', function () {
+    $html = <<<'HTML'
+    <html>
+    <head><meta property="og:title" content="Cím"></head>
+    <body>
+        <div class="cikk-torzs">
+            <p>Első bekezdés.</p>
+            <figure><img src="/kepek/kep1.jpg"></figure>
+            <p>Második bekezdés.</p>
+        </div>
+    </body>
+    </html>
+    HTML;
+
+    $article = (new IndexHuArticleParser)->parse($html, 'https://index.hu/belfold/cikk/');
+
+    expect($article)->not->toBeNull()
+        ->and($article->imageUrls)->toBe(['https://index.hu/kepek/kep1.jpg']);
+});
+
 test('returns null when the page has no cikk-torzs container', function () {
     $html = '<html><head><meta property="og:title" content="Cím"></head><body><p>Nem cikk oldal.</p></body></html>';
 

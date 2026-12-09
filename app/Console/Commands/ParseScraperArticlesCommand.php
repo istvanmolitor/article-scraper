@@ -70,7 +70,7 @@ class ParseScraperArticlesCommand extends Command
                 if ($article === null) {
                     $skipped[] = "#{$link->id} {$link->url}: nem ismerhető fel cikként";
                 } else {
-                    Article::query()->updateOrCreate(
+                    $articleModel = Article::query()->updateOrCreate(
                         ['link_id' => $link->id],
                         [
                             'title' => $article->title,
@@ -81,6 +81,14 @@ class ParseScraperArticlesCommand extends Command
                             'published_at' => $article->publishedAt,
                         ],
                     );
+
+                    $articleModel->images()->delete();
+
+                    $articleModel->images()->createMany(array_map(
+                        fn (string $imageUrl, int $position) => ['url' => $imageUrl, 'position' => $position],
+                        $article->imageUrls,
+                        array_keys($article->imageUrls),
+                    ));
 
                     $parsedCount++;
                 }

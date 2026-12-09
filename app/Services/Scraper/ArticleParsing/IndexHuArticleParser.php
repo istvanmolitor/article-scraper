@@ -13,11 +13,11 @@ use DOMXPath;
  */
 class IndexHuArticleParser extends GenericArticleParser
 {
+    private const CONTAINER_XPATH = "//div[contains(concat(' ', normalize-space(@class), ' '), ' cikk-torzs ')]";
+
     protected function content(DOMXPath $xpath): ?string
     {
-        $nodes = $xpath->query(
-            "//div[contains(concat(' ', normalize-space(@class), ' '), ' cikk-torzs ')]/*[self::p or self::blockquote]"
-        );
+        $nodes = $xpath->query(self::CONTAINER_XPATH.'/*[self::p or self::blockquote]');
 
         if ($nodes === false || $nodes->length === 0) {
             return null;
@@ -34,5 +34,13 @@ class IndexHuArticleParser extends GenericArticleParser
         }
 
         return $paragraphs === [] ? null : implode("\n\n", $paragraphs);
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    protected function imageContainerQueries(): array
+    {
+        return [self::CONTAINER_XPATH];
     }
 }

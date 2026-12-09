@@ -3,6 +3,7 @@
 use App\Enums\LinkStatus;
 use App\Enums\LinkType;
 use App\Models\Article;
+use App\Models\ArticleImage;
 use App\Models\Domain;
 use App\Models\Link;
 use Illuminate\Support\Facades\Storage;
@@ -30,6 +31,56 @@ test('parses a downloaded article html into the articles table', function () {
     ]);
 
     expect(Article::where('link_id', $link->id)->first()->content)->toContain('Ez a cikk tartalma.');
+});
+
+test('stores the content image urls found in the article html', function () {
+    $domain = Domain::factory()->create(['base_url' => 'https://example.hu']);
+    $link = Link::factory()->for($domain)->downloaded()->create([
+        'type' => LinkType::Article,
+        'url' => 'https://example.hu/cikk',
+        'html_path' => 'example.hu/cikk.html',
+    ]);
+
+    Storage::fake('articles');
+    Storage::disk('articles')->put(
+        $link->html_path,
+        '<html><body><h1>Cím</h1><article><p>Tartalom.</p><img src="/kep1.jpg"><img src="/kep2.jpg"></article></body></html>',
+    );
+
+    $this->artisan('scraper:parse-articles', ['--limit' => 10])->assertSuccessful();
+
+    $article = Article::where('link_id', $link->id)->first();
+
+    expect($article->images)->toHaveCount(2)
+        ->and($article->images->pluck('url')->all())->toBe([
+            'https://example.hu/kep1.jpg',
+            'https://example.hu/kep2.jpg',
+        ]);
+});
+
+test('replaces stored images with the freshly parsed set when reprocessing', function () {
+    $domain = Domain::factory()->create(['base_url' => 'https://example.hu']);
+    $link = Link::factory()->for($domain)->downloaded()->create([
+        'type' => LinkType::Article,
+        'url' => 'https://example.hu/cikk',
+        'html_path' => 'example.hu/cikk.html',
+        'parsed_at' => now()->subDay(),
+    ]);
+    $article = Article::factory()->for($link, 'link')->create(['title' => 'Cím']);
+    ArticleImage::factory()->for($article)->create(['url' => 'https://example.hu/regi.jpg']);
+
+    Storage::fake('articles');
+    Storage::disk('articles')->put(
+        $link->html_path,
+        '<html><body><h1>Cím</h1><article><p>Tartalom.</p><img src="/uj.jpg"></article></body></html>',
+    );
+
+    $this->artisan('scraper:parse-articles', ['--limit' => 10, '--all' => true])->assertSuccessful();
+
+    $images = $article->images()->get();
+
+    expect($images)->toHaveCount(1)
+        ->and($images->first()->url)->toBe('https://example.hu/uj.jpg');
 });
 
 test('marks a non-article page as parsed without creating an article', function () {

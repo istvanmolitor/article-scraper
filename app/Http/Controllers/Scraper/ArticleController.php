@@ -53,7 +53,7 @@ class ArticleController extends Controller
      */
     public function show(Article $article): Response
     {
-        $article->load('link.domain');
+        $article->load('link.domain', 'images');
 
         return Inertia::render('articles/Show', [
             'article' => $article,
